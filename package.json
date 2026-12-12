@@ -1,0 +1,38 @@
+{
+  "name": "utm-kit",
+  "version": "0.1.0",
+  "description": "Build, parse, clean and check UTM links. Keeps Meta and Google Ads macros intact. Zero dependencies.",
+  "keywords": ["utm", "utm-builder", "campaign", "tracking", "analytics", "ga4", "meta-ads", "google-ads", "marketing", "url"],
+  "license": "MIT",
+  "author": "Saurabh Shankar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saurabh-shankar/utm-kit.git"
+  },
+  "bugs": "https://github.com/saurabh-shankar/utm-kit/issues",
+  "homepage": "https://github.com/saurabh-shankar/utm-kit#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
